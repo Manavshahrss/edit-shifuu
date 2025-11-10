@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page 4 - Special Message</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100vw; overflow: hidden;
+    background: linear-gradient(135deg, #ffecf7 0%, #c6eaff 100%);
+    font-family: 'Pacifico', cursive;
+  }
+  .heart {
+    position: absolute;
+    width: 22px; height: 22px;
+    background: linear-gradient(45deg, #ffc3e9, #faf6fb);
+    border-radius: 7px;
+    opacity: 0.78;
+    transform: rotate(-45deg);
+    animation: floatHeart 8s linear infinite;
+    z-index: 1;
+    box-shadow: 0 2px 14px #ffb5ec8a;
+  }
+  .heart:before,
+  .heart:after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .heart:before {
+    top: -11px;
+    left: 0;
+  }
+  .heart:after {
+    left: 11px;
+    top: 0;
+  }
+  @keyframes floatHeart {
+    0% {transform: translateY(0) scale(1);}
+    50% {transform: translateY(-65px) scale(1.06);}
+    100% {transform: translateY(-200px) scale(1);}
+  }
+  /* Popup */
+  .popup {
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px #ffc3e970, 0 2px 12px #ffefea99;
+    border-radius: 30px;
+    padding: 38px 34px 32px 34px;
+    max-width: 370px;
+    width: 94vw;
+    z-index: 10;
+    text-align: center;
+    animation: fadeBounce 1.5s;
+  }
+  @keyframes fadeBounce {
+    0% {opacity: 0;transform: translate(-50%, -60%) scale(0.65);}
+    70% {opacity: 1;transform: translate(-50%, -52%) scale(1.03);}
+    100% {opacity: 1;transform: translate(-50%, -50%) scale(1);}
+  }
+  /* Typing animated text */
+  .popup-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.17em;
+    color: #e0217f;
+    text-shadow: 0 2px 8px #ffcde6b8;
+    margin-bottom: 18px;
+    min-height: 54px;
+    white-space: pre-line;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  /* Buttons */
+  .cute-btn {
+    background: linear-gradient(90deg, #ff9ccc 60%, #b7ddff 100%);
+    border: none;
+    border-radius: 30px;
+    padding: 13px 32px;
+    color: white;
+    font-size: 1.16em;
+    font-family: 'Pacifico', cursive;
+    box-shadow: 0 6px 18px #b7ddff77;
+    cursor: pointer;
+    letter-spacing: 1.1px;
+    margin: 8px 0;
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+    transition: background 0.24s, transform 0.20s, opacity 0.33s;
+    animation: none;
+    outline: none;
+  }
+  .cute-btn.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: fadeInUpBtn 1s;
+  }
+  @keyframes fadeInUpBtn {
+    from {opacity: 0;transform: translateY(40px) scale(.9);}
+    to {opacity: 1;transform: translateY(0) scale(1);}
+  }
+  .cute-btn:hover {
+    background: linear-gradient(90deg,#ff71af 70%,#98d3ff 100%);
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+<script>
+  // Floating hearts
+  function heartGen() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.bottom = '-30px';
+    heart.style.width = heart.style.height = (15 + Math.random() * 14) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 6) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+  }
+  setInterval(heartGen, 400);
+</script>
+
+<div class="popup" id="popupBox">
+  <div class="popup-text" id="mainMsg"></div>
+  <button class="cute-btn" id="btn1">click to see it!</button>
+  <button class="cute-btn" id="btn2">click properlyy shonaa😚</button>
+  <button class="cute-btn" id="btn3">achhe se kariyee  na jaanuu 😩❤</button>
+</div>
+<script>
+  // Typing animation for popup text
+  const msg = "do you know ive something special for you my love! , wanna see it?🙈❤";
+  const mainMsgEl = document.getElementById('mainMsg');
+  let idx = 0;
+  let typeDelay = 32;
+
+  function typeWriterText() {
+    if (idx < msg.length) {
+      mainMsgEl.textContent += msg.charAt(idx);
+      idx++;
+      setTimeout(typeWriterText, typeDelay);
+    } else {
+      // Show first button after animation
+      setTimeout(() => document.getElementById('btn1').classList.add('show'), 330);
+    }
+  }
+  setTimeout(typeWriterText, 400);
+
+  // Sequential buttons logic
+  const btn1 = document.getElementById('btn1');
+  const btn2 = document.getElementById('btn2');
+  const btn3 = document.getElementById('btn3');
+  btn1.onclick = function() {
+    btn1.classList.remove('show');
+    setTimeout(() => btn2.classList.add('show'), 360);
+  };
+  btn2.onclick = function() {
+    btn2.classList.remove('show');
+    setTimeout(() => btn3.classList.add('show'), 360);
+  };
+  btn3.onclick = function() {
+    btn3.classList.remove('show');
+    setTimeout(() => {
+      document.getElementById('popupBox').style.opacity = '0';
+      setTimeout(() => {
+        window.location.href = 'page5.html';
+      }, 700);
+    }, 480);
+  };
+</script>
+</body>
+</html>

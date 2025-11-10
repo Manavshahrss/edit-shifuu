@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page 1 - Welcome</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    /* dreamy pastel pink animated gradient background */
+    background: linear-gradient(-45deg, #ffcee4, #ffd6e8, #fff0f6, #ffcee4);
+    background-size: 400% 400%;
+    animation: bgGradient 15s ease infinite;
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+    position: relative;
+  }
+  @keyframes bgGradient {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    width: 20px; height: 20px;
+    background: #ff6b81;
+    transform: rotate(-45deg);
+    animation-name: floatUp;
+    animation-timing-function: cubic-bezier(0.6, 0.3, 0.7, 0.9);
+    animation-iteration-count: infinite;
+    opacity: 0.8;
+    border-radius: 5px;
+    box-shadow: 0 0 8px 2px #ff729faa;
+  }
+  .heart.pastel {
+    background: #ffb6c1;
+    box-shadow: 0 0 8px 2px #ffc0cbaa;
+  }
+  .heart:before,
+  .heart:after {
+    content: "";
+    position: absolute;
+    width: 20px; height: 20px;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .heart:before {
+    top: -10px;
+    left: 0;
+  }
+  .heart:after {
+    left: 10px;
+    top: 0;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) rotate(-45deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-220px) rotate(-45deg);
+      opacity: 0;
+    }
+  }
+  
+  /* popup container larger, glowing and dreamy */
+  #popup {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff0f6;
+    border-radius: 25px;
+    box-shadow: 0 0 30px 10px #ff8ab8cc, 0 8px 30px rgba(255, 105, 180, 0.5);
+    text-align: center;
+    padding: 55px 70px;
+    max-width: 380px;
+    animation: fadeInScale 1.2s ease forwards;
+    z-index: 10;
+    color: #e0217f;
+  }
+  #popup h1 {
+    font-size: 32px;
+    margin: 0;
+    text-shadow: 0 0 12px #ffc0d0cc;
+  }
+
+  @keyframes fadeInScale {
+    0% {opacity: 0; transform: translate(-50%, -50%) scale(0.5);}
+    100% {opacity: 1; transform: translate(-50%, -50%) scale(1);}
+  }
+
+  /* bottom next button */
+  #nextBtn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff7fa1;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 36px;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(255, 127, 161, 0.6);
+    transition: background 0.3s ease;
+    font-family: 'Pacifico', cursive;
+    opacity: 0.95;
+    letter-spacing: 1.2px;
+  }
+  #nextBtn:hover {
+    background: #ff4c7e;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts dynamically created by JS -->
+
+<div id="popup">
+  <h1>hello meri pyaari si jaanu</h1>
+</div>
+
+<button id="nextBtn" onclick="location.href='page2.html'">Next</button>
+
+<script>
+  // Create multiple floating hearts with random pastel colors and sizes
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    if (Math.random() < 0.5) heart.classList.add('pastel');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.width = heart.style.height = (15 + Math.random() * 15) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heart.style.bottom = '-40px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000); // remove after animation completes
+  }
+
+  // Generate hearts continuously
+  setInterval(createHeart, 400);
+</script>
+</body>
+</html>
